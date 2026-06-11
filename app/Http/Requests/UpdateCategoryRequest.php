@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateCategoryRequest extends FormRequest
+{
+    /**
+     * فقط مدیر اجازه ویرایش دسته‌بندی دارد.
+     */
+    public function authorize(): bool
+    {
+        return $this->user() && $this->user()->isAdmin();
+    }
+
+    /**
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        $category = $this->route('category');
+
+        return [
+            'name'        => ['required', 'string', 'max:255'],
+            'slug'        => ['nullable', 'string', 'max:255', Rule::unique('categories', 'slug')->ignore($category)],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'image'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'is_active'   => ['nullable', 'boolean'],
+        ];
+    }
+}
