@@ -40,6 +40,7 @@ class DatabaseSeeder extends Seeder
         $catalog = [
             'chocolate' => [
                 'name'  => 'کیک شکلاتی',
+                'icon'  => '🍫',
                 'desc'  => 'انواع کیک‌های شکلاتی خامه‌ای و فاج',
                 'cakes' => [
                     ['کیک شکلاتی تلخ', 'کیک شکلاتی با شکلات تلخ ۷۰ درصد', 320000, 1],
@@ -48,6 +49,7 @@ class DatabaseSeeder extends Seeder
             ],
             'fruit' => [
                 'name'  => 'کیک میوه‌ای',
+                'icon'  => '🍓',
                 'desc'  => 'کیک‌های تازه با میوه‌های فصل',
                 'cakes' => [
                     ['کیک توت‌فرنگی', 'کیک اسفنجی با خامه و توت‌فرنگی تازه', 350000, 1],
@@ -56,6 +58,7 @@ class DatabaseSeeder extends Seeder
             ],
             'fantasy' => [
                 'name'  => 'کیک فانتزی',
+                'icon'  => '🎂',
                 'desc'  => 'کیک‌های تزئینی برای مناسبت‌های خاص',
                 'cakes' => [
                     ['کیک تولد فانتزی', 'کیک تزئین‌شده مخصوص جشن تولد', 450000, 1.5],
@@ -67,7 +70,7 @@ class DatabaseSeeder extends Seeder
         foreach ($catalog as $slug => $data) {
             $category = Category::updateOrCreate(
                 ['slug' => $slug],
-                ['name' => $data['name'], 'description' => $data['desc'], 'is_active' => true]
+                ['name' => $data['name'], 'icon' => $data['icon'], 'description' => $data['desc'], 'is_active' => true]
             );
 
             foreach ($data['cakes'] as $i => [$name, $desc, $price, $weight]) {

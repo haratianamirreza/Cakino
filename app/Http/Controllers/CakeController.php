@@ -41,6 +41,16 @@ class CakeController extends Controller
     }
 
     /**
+     * فهرست مدیریتی کیک‌ها (مدیر) — شامل کیک‌های ناموجود هم می‌شود.
+     */
+    public function manage(): View
+    {
+        $cakes = Cake::query()->with('category')->latest()->paginate(15);
+
+        return view('cakes.manage', compact('cakes'));
+    }
+
+    /**
      * فرم افزودن کیک جدید (مدیر)
      */
     public function create(): View
@@ -121,7 +131,7 @@ class CakeController extends Controller
         $cake->delete();
 
         return redirect()
-            ->route('cakes.index')
+            ->route('cakes.manage')
             ->with('success', 'کیک حذف شد.');
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CakeController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
@@ -50,8 +51,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->group(function () {
+        // داشبورد مدیریت — کارت‌های دسترسی سریع به همه بخش‌ها
+        Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+
         // مدیریت دسته‌بندی‌ها (به‌جز show که عمومی است)
         Route::resource('categories', CategoryController::class)->except(['show']);
+
+        // فهرست مدیریتی کیک‌ها (جدول با امکان ویرایش/حذف)
+        Route::get('cakes', [CakeController::class, 'manage'])->name('cakes.manage');
 
         // مدیریت کیک‌ها (به‌جز index و show که عمومی هستند)
         Route::resource('cakes', CakeController::class)->except(['index', 'show']);

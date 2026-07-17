@@ -24,7 +24,7 @@
                             سفارش‌های من
                         </x-nav-link>
                         @if (auth()->user()->isAdmin())
-                            <x-nav-link :href="route('cakes.create')" :active="request()->routeIs('cakes.*') && ! request()->routeIs('cakes.index', 'cakes.show')">
+                            <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                                 مدیریت
                             </x-nav-link>
                         @endif
@@ -48,7 +48,6 @@
                         </x-slot>
 
                         <x-slot name="content">
-                            <x-dropdown-link :href="route('dashboard')">داشبورد</x-dropdown-link>
                             <x-dropdown-link :href="route('profile.edit')">پروفایل</x-dropdown-link>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -87,6 +86,9 @@
             <x-responsive-nav-link :href="route('orders.create')" :active="request()->routeIs('orders.create')">سفارش سفارشی</x-responsive-nav-link>
             @auth
                 <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.index')">سفارش‌های من</x-responsive-nav-link>
+                @if (auth()->user()->isAdmin())
+                    <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">مدیریت</x-responsive-nav-link>
+                @endif
             @endauth
         </div>
 

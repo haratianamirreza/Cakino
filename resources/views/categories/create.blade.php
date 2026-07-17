@@ -14,6 +14,21 @@
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
             </div>
 
+            <div x-data="{ icon: @js(old('icon', '')) }">
+                <x-input-label for="icon" value="آیکون دسته‌بندی (ایموجی)" />
+                <div class="mt-1 flex items-center gap-3">
+                    <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-pink-50 text-2xl" x-text="icon || '🧁'"></span>
+                    <x-text-input id="icon" name="icon" type="text" maxlength="8" class="w-24 text-center text-xl" x-model="icon" placeholder="🧁" />
+                </div>
+                <div class="mt-2 flex flex-wrap gap-2">
+                    @foreach (['🍫','🍓','🎂','🧁','🍰','🎉','🍒','🥮','🍪','🎈'] as $emoji)
+                        <button type="button" @click="icon = '{{ $emoji }}'"
+                                class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-xl transition hover:bg-pink-50 hover:border-pink-300">{{ $emoji }}</button>
+                    @endforeach
+                </div>
+                <x-input-error :messages="$errors->get('icon')" class="mt-2" />
+            </div>
+
             <div>
                 <x-input-label for="slug" value="اسلاگ (اختیاری — خودکار ساخته می‌شود)" />
                 <x-text-input id="slug" name="slug" type="text" class="mt-1 w-full" :value="old('slug')" />

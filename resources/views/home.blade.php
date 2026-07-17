@@ -23,7 +23,7 @@
                 @foreach ($categories as $category)
                     <a href="{{ route('categories.show', $category) }}"
                        class="bg-white rounded-2xl border border-pink-100 p-6 text-center hover:shadow-md transition">
-                        <div class="text-4xl mb-2">🧁</div>
+                        <div class="text-4xl mb-2">{{ $category->icon ?? '🧁' }}</div>
                         <div class="font-semibold text-gray-800">{{ $category->name }}</div>
                         <div class="text-xs text-gray-400 mt-1">{{ $category->cakes_count }} کیک</div>
                     </a>

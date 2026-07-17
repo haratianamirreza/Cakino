@@ -21,6 +21,7 @@ class Category extends Model
     protected $fillable = [
         'name',
         'slug',
+        'icon',
         'description',
         'image',
         'is_active',

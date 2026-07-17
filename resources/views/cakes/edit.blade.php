@@ -66,7 +66,7 @@
 
             <div class="flex gap-3 pt-2">
                 <button type="submit" class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700">به‌روزرسانی</button>
-                <a href="{{ route('cakes.show', $cake) }}" class="border border-gray-300 px-6 py-2 rounded-lg hover:bg-gray-50">انصراف</a>
+                <a href="{{ route('cakes.manage') }}" class="border border-gray-300 px-6 py-2 rounded-lg hover:bg-gray-50">انصراف</a>
             </div>
         </form>
     </div>

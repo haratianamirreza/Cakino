@@ -1,6 +1,9 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-bold text-xl text-gray-800">دسته‌بندی: {{ $category->name }}</h2>
+        <h2 class="font-bold text-xl text-gray-800">
+            <span class="me-1">{{ $category->icon ?? '🧁' }}</span>
+            دسته‌بندی: {{ $category->name }}
+        </h2>
     </x-slot>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
