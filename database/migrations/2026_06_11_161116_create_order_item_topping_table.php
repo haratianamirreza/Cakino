@@ -4,10 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * جدول واسط چند‌به‌چند بین آیتم سفارش و افزودنی‌ها
- * (هر آیتم سفارش می‌تواند چند افزودنی داشته باشد)
- */
 return new class extends Migration
 {
     public function up(): void
@@ -20,7 +16,7 @@ return new class extends Migration
             $table->foreignId('topping_id')
                   ->constrained()
                   ->cascadeOnDelete();
-            $table->unsignedInteger('price')->default(0); // قیمت افزودنی در لحظه ثبت سفارش
+            $table->unsignedInteger('price')->default(0);
             $table->timestamps();
 
             $table->unique(['order_item_id', 'topping_id']);

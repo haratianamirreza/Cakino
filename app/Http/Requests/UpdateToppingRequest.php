@@ -8,17 +8,12 @@ use Illuminate\Validation\Rule;
 
 class UpdateToppingRequest extends FormRequest
 {
-    /**
-     * فقط مدیر اجازه ویرایش افزودنی دارد.
-     */
+
     public function authorize(): bool
     {
         return $this->user() && $this->user()->isAdmin();
     }
 
-    /**
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         $topping = $this->route('topping');

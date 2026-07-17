@@ -6,10 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * افزودن هدرهای امنیتی استاندارد به تمام پاسخ‌ها برای محافظت در برابر
- * حملاتی مانند Clickjacking، MIME-sniffing و نشت اطلاعات Referrer.
- */
 class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response

@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * مدل کیک پایه که کاربر آن را سفارشی‌سازی می‌کند
- */
 class Cake extends Model
 {
     use HasFactory;
@@ -33,34 +30,21 @@ class Cake extends Model
         'is_available' => 'boolean',
     ];
 
-    /**
-     * دسته‌بندی این کیک
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    /**
-     * آیتم‌های سفارشی که از این کیک ساخته شده‌اند
-     */
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
     }
 
-    /**
-     * اسکوپ: فقط کیک‌های موجود
-     */
     public function scopeAvailable($query)
     {
         return $query->where('is_available', true);
     }
 
-    /**
-     * محاسبه قیمت بر اساس وزن انتخابی کاربر.
-     * قیمت پایه برای وزن پایه تعریف شده و به نسبت وزن محاسبه می‌شود.
-     */
     public function priceForWeight(float $weight): int
     {
         $base = (float) $this->base_weight ?: 1;

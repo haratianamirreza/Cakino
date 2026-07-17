@@ -7,7 +7,7 @@
     </x-slot>
 
     <div class="max-w-4xl mx-auto px-4 py-8 space-y-6">
-        {{-- وضعیت و اطلاعات کلی --}}
+
         <div class="bg-white rounded-2xl border border-pink-100 p-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -29,7 +29,6 @@
             </div>
         </div>
 
-        {{-- آیتم‌های سفارش --}}
         <div class="bg-white rounded-2xl border border-pink-100 p-6">
             <h3 class="font-bold text-gray-800 mb-4">جزئیات کیک سفارشی</h3>
             @foreach ($order->items as $item)
@@ -59,7 +58,6 @@
             @endforeach
         </div>
 
-        {{-- اطلاعات تحویل --}}
         <div class="bg-white rounded-2xl border border-pink-100 p-6">
             <h3 class="font-bold text-gray-800 mb-4">اطلاعات تحویل</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700">
@@ -75,7 +73,6 @@
             </div>
         </div>
 
-        {{-- اقدامات --}}
         <div class="flex flex-wrap gap-3">
             @can('update', $order)
                 <a href="{{ route('orders.edit', $order) }}" class="bg-pink-600 text-white px-5 py-2 rounded-lg hover:bg-pink-700">

@@ -8,17 +8,12 @@ use Illuminate\Validation\Rule;
 
 class UpdateCakeRequest extends FormRequest
 {
-    /**
-     * فقط مدیر اجازه ویرایش کیک دارد.
-     */
+
     public function authorize(): bool
     {
         return $this->user() && $this->user()->isAdmin();
     }
 
-    /**
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         $cake = $this->route('cake');

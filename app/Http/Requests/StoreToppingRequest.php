@@ -7,17 +7,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreToppingRequest extends FormRequest
 {
-    /**
-     * فقط مدیر اجازه افزودن افزودنی دارد.
-     */
+
     public function authorize(): bool
     {
         return $this->user() && $this->user()->isAdmin();
     }
 
-    /**
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [

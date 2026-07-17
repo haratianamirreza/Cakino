@@ -7,17 +7,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCategoryRequest extends FormRequest
 {
-    /**
-     * فقط مدیر اجازه ساخت دسته‌بندی دارد.
-     */
+
     public function authorize(): bool
     {
         return $this->user() && $this->user()->isAdmin();
     }
 
-    /**
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [

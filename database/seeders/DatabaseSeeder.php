@@ -11,12 +11,10 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * پر کردن دیتابیس با داده‌های نمونه.
-     */
+
     public function run(): void
     {
-        // کاربر مدیر
+
         User::updateOrCreate(
             ['email' => 'admin@cakino.test'],
             [
@@ -26,7 +24,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // کاربر عادی برای تست
         User::updateOrCreate(
             ['email' => 'user@cakino.test'],
             [
@@ -36,7 +33,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // دسته‌بندی‌ها و کیک‌ها
         $catalog = [
             'chocolate' => [
                 'name'  => 'کیک شکلاتی',
@@ -88,7 +84,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // افزودنی‌ها
         $toppings = [
             ['شکلات اضافه', 25000],
             ['توت‌فرنگی تازه', 35000],

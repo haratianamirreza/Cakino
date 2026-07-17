@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-/**
- * مدل افزودنی‌ها/مواد قابل اضافه به کیک
- */
 class Topping extends Model
 {
     use HasFactory;
@@ -28,9 +25,6 @@ class Topping extends Model
         'is_active' => 'boolean',
     ];
 
-    /**
-     * آیتم‌های سفارشی که این افزودنی را دارند
-     */
     public function orderItems(): BelongsToMany
     {
         return $this->belongsToMany(OrderItem::class, 'order_item_topping')
@@ -38,9 +32,6 @@ class Topping extends Model
             ->withTimestamps();
     }
 
-    /**
-     * اسکوپ: فقط افزودنی‌های فعال
-     */
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

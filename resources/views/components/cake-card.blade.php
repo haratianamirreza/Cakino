@@ -1,6 +1,5 @@
 @props(['cake'])
 
-{{-- کامپوننت کارت نمایش یک کیک --}}
 <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-pink-100 flex flex-col">
     <a href="{{ route('cakes.show', $cake) }}" class="block">
         @if ($cake->image)

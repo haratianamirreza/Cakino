@@ -5,9 +5,6 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * افزودن فیلد icon (ایموجی/آیکون) به دسته‌بندی‌ها
- */
 return new class extends Migration
 {
     public function up(): void
@@ -16,7 +13,6 @@ return new class extends Migration
             $table->string('icon', 32)->nullable()->after('name');
         });
 
-        // آیکون پیش‌فرض متناسب با نام دسته‌بندی‌های موجود
         $defaults = [
             'chocolate' => '🍫',
             'fruit'     => '🍓',

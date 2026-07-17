@@ -8,17 +8,12 @@ use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
-    /**
-     * فقط مدیر اجازه ویرایش دسته‌بندی دارد.
-     */
+
     public function authorize(): bool
     {
         return $this->user() && $this->user()->isAdmin();
     }
 
-    /**
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         $category = $this->route('category');

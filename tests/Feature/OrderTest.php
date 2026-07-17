@@ -13,17 +13,11 @@ class OrderTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * مهمان نمی‌تواند به فرم سفارش دسترسی داشته باشد و به ورود هدایت می‌شود.
-     */
     public function test_guest_is_redirected_to_login_when_ordering(): void
     {
         $this->get(route('orders.create'))->assertRedirect(route('login'));
     }
 
-    /**
-     * کاربر می‌تواند سفارش سفارشی ثبت کند و قیمت درست محاسبه می‌شود.
-     */
     public function test_user_can_place_custom_order_with_correct_price(): void
     {
         $user = User::factory()->create();
@@ -44,13 +38,12 @@ class OrderTest extends TestCase
             'address'         => 'تهران، خیابان نمونه',
             'cake_id'         => $cake->id,
             'design'          => 'تولد',
-            'weight'          => 2,        // دو برابر وزن پایه → قیمت کیک ۶۰۰٬۰۰۰
+            'weight'          => 2,
             'quantity'        => 1,
             'message_on_cake' => 'تولدت مبارک',
-            'toppings'        => [$t1->id, $t2->id], // ۲۵٬۰۰۰ + ۳۵٬۰۰۰
+            'toppings'        => [$t1->id, $t2->id],
         ]);
 
-        // قیمت مورد انتظار: (۶۰۰٬۰۰۰ + ۶۰٬۰۰۰) × ۱ = ۶۶۰٬۰۰۰
         $this->assertDatabaseHas('orders', [
             'user_id'     => $user->id,
             'total_price' => 660000,
@@ -68,9 +61,6 @@ class OrderTest extends TestCase
         $response->assertRedirect(route('orders.show', $order));
     }
 
-    /**
-     * کاربر عادی نمی‌تواند سفارش کاربر دیگری را ببیند.
-     */
     public function test_user_cannot_view_others_order(): void
     {
         $owner = User::factory()->create();
@@ -85,9 +75,6 @@ class OrderTest extends TestCase
         $this->actingAs($other)->get(route('orders.show', $order))->assertForbidden();
     }
 
-    /**
-     * کاربر غیرمدیر نمی‌تواند به بخش مدیریت دسترسی داشته باشد.
-     */
     public function test_non_admin_cannot_access_admin_area(): void
     {
         $user = User::factory()->create(['is_admin' => false]);

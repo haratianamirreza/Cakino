@@ -1,5 +1,5 @@
 <x-app-layout>
-    {{-- بخش معرفی --}}
+
     <section class="bg-gradient-to-l from-pink-500 to-rose-400 text-white">
         <div class="max-w-7xl mx-auto px-4 py-20 text-center">
             <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">🍰 کیکینو</h1>
@@ -13,7 +13,6 @@
         </div>
     </section>
 
-    {{-- دسته‌بندی‌ها --}}
     <section class="max-w-7xl mx-auto px-4 py-12">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">دسته‌بندی‌ها</h2>
         @if ($categories->isEmpty())
@@ -32,7 +31,6 @@
         @endif
     </section>
 
-    {{-- کیک‌های منتخب --}}
     <section class="max-w-7xl mx-auto px-4 py-12">
         <div class="flex items-center justify-between mb-6">
             <h2 class="text-2xl font-bold text-gray-800">کیک‌های منتخب</h2>

@@ -4,7 +4,7 @@
     </x-slot>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-        {{-- فیلتر و جستجو --}}
+
         <form method="GET" action="{{ route('cakes.index') }}" class="bg-white rounded-2xl border border-pink-100 p-4 mb-8 flex flex-col sm:flex-row gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="جستجوی نام کیک..."
                    class="flex-1 rounded-lg border-gray-300 focus:border-pink-500 focus:ring-pink-500">

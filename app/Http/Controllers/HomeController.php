@@ -6,14 +6,9 @@ use App\Models\Cake;
 use App\Models\Category;
 use Illuminate\View\View;
 
-/**
- * صفحه اصلی سایت کیکینو
- */
 class HomeController extends Controller
 {
-    /**
-     * نمایش صفحه اصلی به همراه دسته‌بندی‌ها و کیک‌های منتخب
-     */
+
     public function index(): View
     {
         $categories = Category::active()->withCount('cakes')->get();

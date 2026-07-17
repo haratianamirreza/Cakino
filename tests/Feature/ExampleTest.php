@@ -9,9 +9,6 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * صفحه اصلی با موفقیت بارگذاری می‌شود.
-     */
     public function test_the_application_returns_a_successful_response(): void
     {
         $response = $this->get('/');

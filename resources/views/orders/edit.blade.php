@@ -9,7 +9,7 @@
             @method('PUT')
 
             @if (auth()->user()->isAdmin())
-                {{-- مدیر: تغییر وضعیت سفارش --}}
+
                 <div>
                     <x-input-label for="status" value="وضعیت سفارش" />
                     <select name="status" id="status" class="mt-1 w-full rounded-lg border-gray-300 focus:border-pink-500 focus:ring-pink-500">
@@ -20,7 +20,7 @@
                     <x-input-error :messages="$errors->get('status')" class="mt-2" />
                 </div>
             @else
-                {{-- کاربر: ویرایش اطلاعات تحویل --}}
+
                 <div>
                     <x-input-label for="customer_name" value="نام تحویل‌گیرنده" />
                     <x-text-input id="customer_name" name="customer_name" type="text" class="mt-1 w-full"

@@ -1,14 +1,13 @@
 <nav x-data="{ open: false }" class="bg-white border-b border-pink-100 shadow-sm">
-    <!-- منوی اصلی -->
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
-                <!-- لوگو -->
+
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" class="text-2xl font-bold text-pink-600">🍰 کیکینو</a>
                 </div>
 
-                <!-- لینک‌های ناوبری -->
                 <div class="hidden sm:flex sm:gap-6 sm:ms-10">
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         خانه
@@ -32,7 +31,6 @@
                 </div>
             </div>
 
-            <!-- سمت چپ: حساب کاربری -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 @auth
                     <x-dropdown align="left" width="48">
@@ -66,7 +64,6 @@
                 @endauth
             </div>
 
-            <!-- منوی همبرگری موبایل -->
             <div class="-me-2 flex items-center sm:hidden">
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -78,7 +75,6 @@
         </div>
     </div>
 
-    <!-- منوی موبایل -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">خانه</x-responsive-nav-link>

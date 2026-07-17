@@ -7,11 +7,9 @@
 
         <title>{{ config('app.name', 'کیکینو') }}</title>
 
-        <!-- فونت فارسی وزیرمتن -->
         <link rel="preconnect" href="https://cdn.jsdelivr.net">
         <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <style>

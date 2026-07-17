@@ -23,7 +23,6 @@
         <form method="POST" action="{{ route('orders.store') }}" class="space-y-6">
             @csrf
 
-            {{-- مرحله ۱: انتخاب کیک پایه --}}
             <div class="bg-white rounded-2xl border border-pink-100 p-6">
                 <h3 class="font-bold text-gray-800 mb-4">۱) انتخاب کیک پایه</h3>
                 <select name="cake_id" x-model.number="cakeId" required
@@ -36,7 +35,6 @@
                 <x-input-error :messages="$errors->get('cake_id')" class="mt-2" />
             </div>
 
-            {{-- مرحله ۲: طرح، وزن، تعداد --}}
             <div class="bg-white rounded-2xl border border-pink-100 p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="sm:col-span-3">
                     <h3 class="font-bold text-gray-800 mb-2">۲) سفارشی‌سازی</h3>
@@ -75,7 +73,6 @@
                 </div>
             </div>
 
-            {{-- مرحله ۳: افزودنی‌ها --}}
             <div class="bg-white rounded-2xl border border-pink-100 p-6">
                 <h3 class="font-bold text-gray-800 mb-4">۳) افزودنی‌ها (اختیاری)</h3>
                 @if ($toppings->isEmpty())
@@ -96,7 +93,6 @@
                 @endif
             </div>
 
-            {{-- مرحله ۴: اطلاعات تحویل --}}
             <div class="bg-white rounded-2xl border border-pink-100 p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="sm:col-span-2">
                     <h3 class="font-bold text-gray-800 mb-2">۴) اطلاعات تحویل</h3>
@@ -134,7 +130,6 @@
                 </div>
             </div>
 
-            {{-- خلاصه قیمت و ثبت --}}
             <div class="bg-pink-50 rounded-2xl border border-pink-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="text-lg">
                     مبلغ قابل پرداخت:

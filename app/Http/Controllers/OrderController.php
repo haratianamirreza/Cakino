@@ -11,22 +11,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
-/**
- * کنترلر سفارش‌ها — قلب قابلیت سفارش سفارشیِ کیک.
- * کاربر یک کیک پایه انتخاب می‌کند، سپس طرح، وزن و افزودنی‌ها را تنظیم می‌کند.
- */
 class OrderController extends Controller
 {
-    /**
-     * فهرست سفارش‌های کاربر جاری (مدیر همه را می‌بیند)
-     */
+
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Order::class);
 
         $query = Order::query()->with('items.cake')->latest();
 
-        // کاربر عادی فقط سفارش‌های خودش را می‌بیند
         if (! $request->user()->isAdmin()) {
             $query->where('user_id', $request->user()->id);
         }
@@ -36,10 +29,6 @@ class OrderController extends Controller
         return view('orders.index', compact('orders'));
     }
 
-    /**
-     * نمایش فرم سفارش سفارشی.
-     * در صورت وجود پارامتر cake، همان کیک به‌صورت پیش‌فرض انتخاب می‌شود.
-     */
     public function create(Request $request): View
     {
         $this->authorize('create', Order::class);
@@ -47,21 +36,16 @@ class OrderController extends Controller
         $cakes = Cake::available()->with('category')->get();
         $toppings = Topping::active()->get();
 
-        // کیک از پیش انتخاب‌شده (از صفحه جزئیات کیک)
         $selectedCake = null;
         if ($request->filled('cake')) {
             $selectedCake = Cake::available()->where('slug', $request->string('cake'))->first();
         }
 
-        // طرح‌های پیش‌فرض قابل انتخاب
         $designs = ['تولد', 'عروسی', 'سالگرد', 'کودکانه', 'فانتزی', 'ساده'];
 
         return view('orders.create', compact('cakes', 'toppings', 'selectedCake', 'designs'));
     }
 
-    /**
-     * ثبت سفارش سفارشی و محاسبه قیمت نهایی.
-     */
     public function store(StoreOrderRequest $request): RedirectResponse
     {
         $this->authorize('create', Order::class);
@@ -72,18 +56,15 @@ class OrderController extends Controller
         $weight = (float) $data['weight'];
         $quantity = (int) $data['quantity'];
 
-        // افزودنی‌های انتخاب‌شده
         $toppings = Topping::active()
             ->whereIn('id', $data['toppings'] ?? [])
             ->get();
 
-        // محاسبه قیمت: قیمت کیک بر اساس وزن + مجموع قیمت افزودنی‌ها
         $cakePrice = $cake->priceForWeight($weight);
         $toppingsPrice = (int) $toppings->sum('price');
         $unitPrice = $cakePrice + $toppingsPrice;
         $totalPrice = $unitPrice * $quantity;
 
-        // همه عملیات دیتابیس در یک تراکنش انجام می‌شود
         $order = DB::transaction(function () use ($request, $data, $cake, $weight, $quantity, $unitPrice, $totalPrice, $toppings) {
             $order = $request->user()->orders()->create([
                 'status'        => 'pending',
@@ -105,7 +86,6 @@ class OrderController extends Controller
                 'total_price'     => $totalPrice,
             ]);
 
-            // ثبت افزودنی‌ها همراه با قیمت لحظه‌ای آن‌ها
             $syncData = $toppings->mapWithKeys(
                 fn ($topping) => [$topping->id => ['price' => $topping->price]]
             )->all();
@@ -119,9 +99,6 @@ class OrderController extends Controller
             ->with('success', 'سفارش شما با موفقیت ثبت شد. شماره پیگیری: ' . $order->order_number);
     }
 
-    /**
-     * نمایش جزئیات یک سفارش
-     */
     public function show(Order $order): View
     {
         $this->authorize('view', $order);
@@ -131,9 +108,6 @@ class OrderController extends Controller
         return view('orders.show', compact('order'));
     }
 
-    /**
-     * فرم ویرایش وضعیت سفارش (مدیر) یا اطلاعات تحویل (کاربر)
-     */
     public function edit(Order $order): View
     {
         $this->authorize('update', $order);
@@ -143,10 +117,6 @@ class OrderController extends Controller
         return view('orders.edit', compact('order'));
     }
 
-    /**
-     * به‌روزرسانی سفارش.
-     * مدیر می‌تواند وضعیت را تغییر دهد؛ کاربر فقط اطلاعات تحویل سفارش در انتظار را.
-     */
     public function update(Request $request, Order $order): RedirectResponse
     {
         $this->authorize('update', $order);
@@ -172,9 +142,6 @@ class OrderController extends Controller
             ->with('success', 'سفارش با موفقیت به‌روزرسانی شد.');
     }
 
-    /**
-     * لغو/حذف سفارش
-     */
     public function destroy(Order $order): RedirectResponse
     {
         $this->authorize('delete', $order);

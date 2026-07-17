@@ -11,25 +11,17 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
-/**
- * نمایش و مدیریت کیک‌ها.
- * متدهای index و show عمومی هستند؛ بقیه فقط برای مدیر.
- */
 class CakeController extends Controller
 {
-    /**
-     * فهرست کیک‌ها (با امکان فیلتر بر اساس دسته‌بندی و جستجو)
-     */
+
     public function index(Request $request): View
     {
         $query = Cake::query()->with('category')->available();
 
-        // فیلتر بر اساس دسته‌بندی
         if ($request->filled('category')) {
             $query->whereHas('category', fn ($q) => $q->where('slug', $request->string('category')));
         }
 
-        // جستجو در نام کیک
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->string('search') . '%');
         }
@@ -40,9 +32,6 @@ class CakeController extends Controller
         return view('cakes.index', compact('cakes', 'categories'));
     }
 
-    /**
-     * فهرست مدیریتی کیک‌ها (مدیر) — شامل کیک‌های ناموجود هم می‌شود.
-     */
     public function manage(): View
     {
         $cakes = Cake::query()->with('category')->latest()->paginate(15);
@@ -50,9 +39,6 @@ class CakeController extends Controller
         return view('cakes.manage', compact('cakes'));
     }
 
-    /**
-     * فرم افزودن کیک جدید (مدیر)
-     */
     public function create(): View
     {
         $categories = Category::active()->get();
@@ -60,9 +46,6 @@ class CakeController extends Controller
         return view('cakes.create', compact('categories'));
     }
 
-    /**
-     * ذخیره کیک جدید (مدیر)
-     */
     public function store(StoreCakeRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -78,9 +61,6 @@ class CakeController extends Controller
             ->with('success', 'کیک با موفقیت اضافه شد.');
     }
 
-    /**
-     * نمایش جزئیات یک کیک (عمومی) — نقطه شروع سفارش سفارشی
-     */
     public function show(Cake $cake): View
     {
         $cake->load('category');
@@ -88,9 +68,6 @@ class CakeController extends Controller
         return view('cakes.show', compact('cake'));
     }
 
-    /**
-     * فرم ویرایش کیک (مدیر)
-     */
     public function edit(Cake $cake): View
     {
         $categories = Category::active()->get();
@@ -98,9 +75,6 @@ class CakeController extends Controller
         return view('cakes.edit', compact('cake', 'categories'));
     }
 
-    /**
-     * به‌روزرسانی کیک (مدیر)
-     */
     public function update(UpdateCakeRequest $request, Cake $cake): RedirectResponse
     {
         $data = $request->validated();
@@ -119,9 +93,6 @@ class CakeController extends Controller
             ->with('success', 'کیک با موفقیت به‌روزرسانی شد.');
     }
 
-    /**
-     * حذف کیک (مدیر)
-     */
     public function destroy(Cake $cake): RedirectResponse
     {
         if ($cake->image) {

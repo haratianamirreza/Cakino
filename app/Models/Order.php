@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-/**
- * مدل سفارش؛ هر سفارش متعلق به یک کاربر است و چند آیتم دارد
- */
 class Order extends Model
 {
     use HasFactory;
@@ -32,9 +29,6 @@ class Order extends Model
         'delivery_date' => 'date',
     ];
 
-    /**
-     * برچسب فارسی وضعیت‌های سفارش
-     */
     public const STATUSES = [
         'pending'   => 'در انتظار تأیید',
         'confirmed' => 'تأیید شده',
@@ -43,9 +37,6 @@ class Order extends Model
         'cancelled' => 'لغو شده',
     ];
 
-    /**
-     * هنگام ساخت سفارش، یک شماره پیگیری یکتا تولید کن
-     */
     protected static function booted(): void
     {
         static::creating(function (Order $order) {
@@ -55,33 +46,21 @@ class Order extends Model
         });
     }
 
-    /**
-     * کاربر صاحب سفارش
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * آیتم‌های این سفارش
-     */
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
     }
 
-    /**
-     * برچسب فارسی وضعیت فعلی سفارش
-     */
     public function statusLabel(): string
     {
         return self::STATUSES[$this->status] ?? $this->status;
     }
 
-    /**
-     * استفاده از شماره سفارش به‌جای id در روت‌ها
-     */
     public function getRouteKeyName(): string
     {
         return 'order_number';

@@ -13,16 +13,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // ثبت نام مستعار برای میدل‌ور دسترسی مدیر
+
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);
 
-        // افزودن هدرهای امنیتی به تمام پاسخ‌های وب
         $middleware->web(append: [
             SecurityHeaders::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+
     })->create();

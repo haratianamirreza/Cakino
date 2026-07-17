@@ -10,7 +10,6 @@
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-            {{-- کارت سفارش‌ها --}}
             <a href="{{ route('orders.index') }}"
                class="group flex flex-col rounded-lg border border-lime-200 bg-white p-5 shadow-sm transition hover:border-lime-300 hover:shadow-md dark:border-lime-900/40 dark:bg-slate-900">
                 <div class="flex items-center justify-between">
@@ -30,7 +29,6 @@
                 </div>
             </a>
 
-            {{-- کارت کیک‌ها --}}
             <a href="{{ route('cakes.manage') }}"
                class="group flex flex-col rounded-lg border border-lime-200 bg-white p-5 shadow-sm transition hover:border-lime-300 hover:shadow-md dark:border-lime-900/40 dark:bg-slate-900">
                 <div class="flex items-center justify-between">
@@ -44,7 +42,6 @@
                 </div>
             </a>
 
-            {{-- کارت دسته‌بندی‌ها --}}
             <a href="{{ route('categories.index') }}"
                class="group flex flex-col rounded-lg border border-lime-200 bg-white p-5 shadow-sm transition hover:border-lime-300 hover:shadow-md dark:border-lime-900/40 dark:bg-slate-900">
                 <div class="flex items-center justify-between">
@@ -58,7 +55,6 @@
                 </div>
             </a>
 
-            {{-- کارت افزودنی‌ها --}}
             <a href="{{ route('toppings.index') }}"
                class="group flex flex-col rounded-lg border border-lime-200 bg-white p-5 shadow-sm transition hover:border-lime-300 hover:shadow-md dark:border-lime-900/40 dark:bg-slate-900">
                 <div class="flex items-center justify-between">

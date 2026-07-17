@@ -6,9 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * میدل‌ور دسترسی مدیر؛ فقط کاربران با is_admin = true اجازه عبور دارند.
- */
 class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
